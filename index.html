@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Funcionários</title>
+    <style>
+        /* Estilos básicos para organização e visualização */
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form div { margin-bottom: 10px; }
+        label { display: inline-block; width: 80px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        #relatorios h3 { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Gestão de Funcionários de Startup de Tecnologia</h1>
+
+    <h2>Cadastro/Edição de Funcionário</h2>
+
+    <form id="funcionarioForm">
+        <div>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" required> </div>
+        <div>
+            <label for="idade">Idade:</label>
+            <input type="number" id="idade" required> </div>
+        <div>
+            <label for="cargo">Cargo:</label>
+            <input type="text" id="cargo" required> </div>
+        <div>
+            <label for="salario">Salário (R$):</label>
+            <input type="number" id="salario" step="0.01" required> </div>
+
+        <button type="submit" id="btnCadastrar">Cadastrar</button>
+
+        <input type="hidden" id="indiceEdicao" value="-1">
+    </form>
+
+    <hr>
+
+    <h2>Lista de Funcionários</h2>
+
+    <table id="tabelaFuncionarios"> <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Cargo</th>
+                <th>Salário</th>
+                <th>Ações</th> </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Relatórios Dinâmicos (Streams JS)</h2>
+
+    <div id="relatorios">
+        
+        <h3>1. Salário Acima de R$ 5000:</h3>
+        <ul id="relatorio-salario-alto"></ul>
+        <br>
+
+        <h3>2. Média Salarial:</h3>
+        <p id="relatorio-media-salarial">Calculando...</p>
+        <br>
+
+        <h3>3. Cargos Únicos:</h3>
+        <p id="relatorio-cargos-unicos">Cargos: </p>
+        <br>
+
+        <h3>4. Nomes em Maiúsculo:</h3>
+        <p id="relatorio-nomes-maiusculo">Nomes: </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
